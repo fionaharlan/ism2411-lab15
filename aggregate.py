@@ -1,7 +1,14 @@
+# assessment questions
+
+
+
 import matplotlib.pyplot as plt
 import pandas as pd
 
 # exercise 1
+
+# Q1: Revenue by Region
+# Business Question: Which sales region generates the highest total revenue?
 
 df = pd.read_csv("data/clean_sales.csv")
 
@@ -27,6 +34,9 @@ print(region_rev)
 # The top region by revenue is the South, with a revenue at $610185.68
 
 # exercise 2
+
+# Q2: Monthly Revenue Trend
+# Business Question: How does total monthly revenue trend across the year, and which month peaks?
 
 df["order_date"] = pd.to_datetime(df["order_date"])
 
@@ -60,6 +70,9 @@ print(f"Percent Above Average: {pct_above:.1f}%")
 
 # exercise 3
 
+# Q3: Order Size Distribution
+# Business Question: How are individual order revenues distributed, and what is a typical order size?
+
 plt.figure(figsize=(8, 5))
 plt.hist(df["revenue"], bins=20, color="steelblue", edgecolor="black")
 plt.title("Order Size Distribution")
@@ -79,6 +92,7 @@ print(f"Median Order Size: ${median_val:,.2f}")
 
 # exercise 4
 
+# Q4: Revenue by Product Category
 # Business Question: Which product category generates the highest total revenue?
 # Justification: A horizontal bar chart should be used for comparing revenue across distinct categories while keeping category names easy to read without overlapping labels
 
@@ -103,4 +117,37 @@ print(cat_rev.sort_values(by="revenue", ascending=False))
 
 # Electronics produce the highest total revenue at $627982.77
 
-# Exercise 5
+# exercise 5
+
+import seaborn as sns
+
+plt.figure(figsize=(8, 5))
+sns.barplot(data=region_rev, x="region", y="revenue", palette="Blues_d", hue="region", legend=False)
+plt.title("Total Revenue by Region (Seaborn)")
+plt.xlabel("Region")
+plt.ylabel("Total Revenue ($)")
+plt.tight_layout()
+
+plt.savefig("charts/q1_revenue_by_region.png")
+plt.show()
+
+# Compared to matplotlib's plt.bar(), Seaborn's sns.barplot accepts the DataFrame directly thru the `data` parameter and automatically applies cleaner colors and default styling without manually extracting different x and y Series.
+
+# exercise 6
+
+region_summary = (
+    df.groupby("region")
+    .agg(total_revenue=("revenue", "sum"), order_count=("revenue", "count"))
+    .reset_index()
+)
+
+region_summary["avg_order_value"] = (
+    region_summary["total_revenue"] / region_summary["order_count"]
+)
+
+print(region_summary.to_string(index=False))
+
+print(region_summary)
+
+# Most orders: South had the highest order count, at 1465 orders
+# Highest average order value: North had the highest average order value, at $459.07
