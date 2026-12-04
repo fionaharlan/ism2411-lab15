@@ -1,5 +1,7 @@
 # assessment questions
-
+# 1. Yes, I think someone who has never looked at the dataset could state the key finding. I showed my roommate (a nursing major) and she understood what each chart was showing
+# 2. added quantitative findings to each exercise
+# 3. Labeling the charts on their axes and adding a title was a little difficult to make sure they made sense, but I slowly figured it out.
 
 
 import matplotlib.pyplot as plt
